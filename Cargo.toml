@@ -1,7 +1,7 @@
 [package]
 name = "rosetta-date"
 authors = ["Edison Wong <wbrikor@outlook.com>"]
-version = "0.1.0"
+version = "0.3.0"
 edition = "2024"
 description = "A powerful, multi-language, multi-format timezone-aware date parser"
 license = "MIT"
@@ -9,7 +9,7 @@ readme = "README.md"
 repository = "https://github.com/oh0123/rosetta-date"
 homepage = "https://github.com/oh0123/rosetta-date"
 keywords = ["time", "date", "parser", "multi-language", "timezone-aware"]
-categories = ["Parsing tools", "WebAssembly", "Internationalization (i18n) ", "Date and time"]
+categories = ["date-and-time", "internationalization", "parsing", "wasm"]
 rust-version = "1.88.0"
 
 [features]
