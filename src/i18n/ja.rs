@@ -1,0 +1,62 @@
+//! Japanese (日本語) language data.
+use super::*;
+
+pub static JAPANESE: LanguageData = LanguageData {
+    code: "ja",
+    name: "日本語",
+    months_long: &[
+        "1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月",
+    ],
+    months_short: &[
+        "1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月",
+    ],
+    weekdays_long: &[
+        "月曜日",
+        "火曜日",
+        "水曜日",
+        "木曜日",
+        "金曜日",
+        "土曜日",
+        "日曜日",
+    ],
+    weekdays_short: &["月", "火", "水", "木", "金", "土", "日"],
+    am_indicators: &["午前", "am"],
+    pm_indicators: &["午後", "pm"],
+    ago_words: &["前"],
+    future_words: &["後", "后"],
+    future_prefix: &[],
+    past_prefix: &[],
+    special_words: &[
+        (SpecialWord::Now, &["今", "たった今"]),
+        (SpecialWord::Yesterday, &["昨日", "きのう"]),
+        (SpecialWord::Today, &["今日", "きょう"]),
+        (SpecialWord::Tomorrow, &["明日", "あした"]),
+        (SpecialWord::DayBeforeYesterday, &["一昨日", "おととい"]),
+        (SpecialWord::DayAfterTomorrow, &["明後日", "あさって"]),
+    ],
+    last_words: &["先", "前の", "昨"],
+    next_words: &["来", "次の", "翌"],
+    this_words: &["今", "この"],
+    time_units: &[
+        (TimeUnit::Second, &["秒間", "秒"]),
+        (TimeUnit::Minute, &["分間", "分"]),
+        (TimeUnit::Hour, &["時間"]),
+        (TimeUnit::Day, &["日間", "日"]),
+        (TimeUnit::Week, &["週間", "週"]),
+        (TimeUnit::Month, &["ヶ月", "ケ月", "か月"]),
+        (TimeUnit::Year, &["年間", "年"]),
+    ],
+    number_words: &[
+        ("一", 1),
+        ("二", 2),
+        ("三", 3),
+        ("四", 4),
+        ("五", 5),
+        ("六", 6),
+        ("七", 7),
+        ("八", 8),
+        ("九", 9),
+        ("十", 10),
+    ],
+    date_order: DateOrder::YMD,
+};

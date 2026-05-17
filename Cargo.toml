@@ -1,0 +1,65 @@
+[package]
+name = "rosetta-date"
+authors = ["Edison Wong <wbrikor@outlook.com>"]
+version = "0.1.0"
+edition = "2024"
+description = "A powerful, multi-language, multi-format timezone-aware date parser"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/oh0123/rosetta-date"
+homepage = "https://github.com/oh0123/rosetta-date"
+keywords = ["time", "date", "parser", "natural language processing", "nlp", "multi-language", "timezone-aware"]
+categories = ["Parsing tools", "WebAssembly", "Internationalization (i18n) ", "Date and time"]
+rust-version = "1.88.0"
+
+[features]
+default = ["time-backend", "lang-en"]
+time-backend = ["dep:time"]
+chrono-backend = ["dep:chrono"]
+wasm = ["dep:wasm-bindgen", "dep:js-sys", "time?/wasm-bindgen", "chrono?/wasmbind"]
+serde = ["dep:serde", "time?/serde", "chrono?/serde"]
+lang-en = []
+lang-zh = []
+lang-es = []
+lang-fr = []
+lang-de = []
+lang-it = []
+lang-ja = []
+lang-ru = []
+lang-tr = []
+lang-th = []
+lang-pt = []
+lang-ko = []
+all-languages = [
+    "lang-en", "lang-zh", "lang-es", "lang-fr", "lang-de",
+    "lang-it", "lang-ja", "lang-ru", "lang-tr", "lang-th",
+    "lang-pt", "lang-ko",
+]
+
+[dependencies]
+# Error handling
+thiserror = "2.0"
+
+# Backends (Optional)
+time = { version = "0.3", features = ["macros", "formatting", "parsing", "local-offset"], optional = true }
+chrono = { version = "0.4", features = ["std", "clock"], optional = true }
+
+# Optional features
+serde = { version = "1.0", features = ["derive"], optional = true }
+wasm-bindgen = { version = "0.2", optional = true }
+js-sys = { version = "0.3", optional = true }
+rayon = { version = "1.10", optional = true }
+
+[dev-dependencies]
+wasm-bindgen-test = "0.3.71"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
+criterion = "0.8.2"
+
+[[bench]]
+name = "parser_benchmarks"
+harness = false
+
+[[example]]
+name = "i18n_formatting"
+required-features = ["all-languages"]
