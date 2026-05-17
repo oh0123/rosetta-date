@@ -515,7 +515,7 @@ fn try_number_word(s: &str, lang: &LanguageData) -> Option<i64> {
 
     // Sort by length desc for longest-match-first
     let mut words: Vec<(&str, i64)> = lang.number_words.to_vec();
-    words.sort_by(|a, b| b.0.len().cmp(&a.0.len()));
+    words.sort_by_key(|a| std::cmp::Reverse(a.0.len()));
 
     for (word, val) in words {
         let w = word;
