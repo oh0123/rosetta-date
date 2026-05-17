@@ -8,7 +8,7 @@ license = "MIT"
 readme = "README.md"
 repository = "https://github.com/oh0123/rosetta-date"
 homepage = "https://github.com/oh0123/rosetta-date"
-keywords = ["time", "date", "parser", "natural language processing", "nlp", "multi-language", "timezone-aware"]
+keywords = ["time", "date", "parser", "multi-language", "timezone-aware"]
 categories = ["Parsing tools", "WebAssembly", "Internationalization (i18n) ", "Date and time"]
 rust-version = "1.88.0"
 
